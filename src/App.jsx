@@ -119,17 +119,14 @@ export default function LabManagerRecanto() {
   
   useEffect(() => {
     // 1. Inicializar Firebase
-    const firebaseConfig = {
-  apiKey: "AIzaSyD...",
-  authDomain: "labmanager...",
-  projectId: "labmanager...",
-  storageBucket: "...",
-  messagingSenderId: "...",
-  appId: "..."
-};
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    
+const firebaseConfig = {
+  apiKey: "AIzaSyD-SuaChaveGiganteAqui...",
+  authDomain: "labmanager-recanto.firebaseapp.com",
+  projectId: "labmanager-recanto",
+  storageBucket: "labmanager-recanto.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abcdef"
+};  
     // 2. Autenticação Anônima
     const initAuth = async () => {
          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -160,7 +157,7 @@ export default function LabManagerRecanto() {
     if (!user) return;
 
     const db = getFirestore();
-    const appId = 'colegio-recanto-v1'; // Ou qualquer nome único que você queira
+const appId = 'recanto-2025';
     
     // Caminho base para dados públicos (compartilhados)
     const basePath = `artifacts/${appId}/public/data`;
