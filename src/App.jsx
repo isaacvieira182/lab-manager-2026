@@ -32,7 +32,7 @@ import {
 
 // Importações do Firebase
 import { initializeApp } from 'firebase/app';
-import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'firebase/auth';
+import { getAuth, signInAnonymously, onAuthStateChanged } from 'firebase/auth';
 import { 
   getFirestore, 
   collection, 
@@ -43,6 +43,19 @@ import {
   setDoc, 
   onSnapshot 
 } from 'firebase/firestore';
+
+// --- CONFIGURAÇÃO DO FIREBASE (JÁ CONFIGURADO) ---
+const firebaseConfig = {
+  apiKey: "AIzaSyBUYaJBWdLbpUZo2yzXOmp3ZE-D-xFcO_k",
+  authDomain: "labmanager-recanto.firebaseapp.com",
+  projectId: "labmanager-recanto",
+  storageBucket: "labmanager-recanto.firebasestorage.app",
+  messagingSenderId: "736522188369",
+  appId: "1:736522188369:web:01409f5944dd0cae8d6a70"
+};
+
+// Nome único para separar seus dados no banco
+const APP_ID = 'colegio-recanto-v1';
 
 // --- Utilitários ---
 
@@ -118,21 +131,15 @@ export default function LabManagerRecanto() {
   // --- Inicialização do Firebase e Sincronização ---
   
   useEffect(() => {
-    // 1. Inicializar Firebase
-const firebaseConfig = {
-  apiKey: "AIzaSyD-SuaChaveGiganteAqui...",
-  authDomain: "labmanager-recanto.firebaseapp.com",
-  projectId: "labmanager-recanto",
-  storageBucket: "labmanager-recanto.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abcdef"
-};  
-    // 2. Autenticação Anônima
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    
+    // Autenticação Anônima
     const initAuth = async () => {
-         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-             await signInWithCustomToken(auth, __initial_auth_token);
-         } else {
-             await signInAnonymously(auth);
+         try {
+            await signInAnonymously(auth);
+         } catch (error) {
+            console.error("Erro ao autenticar:", error);
          }
     };
     initAuth();
@@ -157,10 +164,8 @@ const firebaseConfig = {
     if (!user) return;
 
     const db = getFirestore();
-const appId = 'recanto-2025';
-    
     // Caminho base para dados públicos (compartilhados)
-    const basePath = `artifacts/${appId}/public/data`;
+    const basePath = `artifacts/${APP_ID}/public/data`;
 
     // Listeners para sincronização em tempo real
     const unsubTurmas = onSnapshot(collection(db, basePath, 'turmas'), (snap) => {
@@ -207,8 +212,7 @@ const appId = 'recanto-2025';
 
   const getDbRef = () => {
     const db = getFirestore();
-    const appId = 'colegio-recanto-v1'; // Ou qualquer nome único que você queira
-    return { db, basePath: `artifacts/${appId}/public/data` };
+    return { db, basePath: `artifacts/${APP_ID}/public/data` };
   };
 
   const addTurma = async (nome) => {
